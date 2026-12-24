@@ -221,6 +221,10 @@
                         {
                             "caption": "Large view (default)",
                             "value": 2
+                        },
+                        {
+                            "caption": "Next pickup only (full tile)",
+                            "value": 3
                         }
                     ]
                 },
