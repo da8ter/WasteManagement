@@ -271,6 +271,17 @@ trait VisualisationHelper
     }
 
     /**
+     * Instance to be opened as maximized tile by tapping the barrels.
+     * The maximized tile shows the HTML content only since Symcon 9.1.
+     *
+     * @return int Instance ID or 0 if not supported
+     */
+    private function GetMaximizeID(): int
+    {
+        return ((float) IPS_GetKernelVersion() < 9.1) ? 0 : $this->InstanceID;
+    }
+
+    /**
      * Calculate days up to a date
      *
      * @param string $start Start date

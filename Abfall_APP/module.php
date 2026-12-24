@@ -1933,6 +1933,7 @@ class Abfall_APP extends IPSModuleStrict
             'tonneAlpha'    => $this->ReadPropertyInteger('settingsTonneAlpha') . '%',
             'tonneColor'    => $this->ReadPropertyBoolean('settingsTonneColor'),
             'tileMaxView'   => $this->ReadPropertyInteger('settingsTileMaxView'),
+            'maximizeID'    => $this->GetMaximizeID(),
         ];
         $result = array_merge($ac, $wd);
 

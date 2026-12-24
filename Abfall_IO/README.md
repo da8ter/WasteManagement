@@ -163,6 +163,7 @@ Tonnenfarbe nutzen | Akzentfarben definiert | Ergebnis
 #### Bedienung der Kachel:
 
 * __Ansichten:__ Je nach Kachelgröße werden die Termine als Tonnen-Symbole (kleine Kachel), als kompakte Liste oder als große Ansicht mit Banner und Liste dargestellt. Über die Einstellung "Größte Ansicht (größere Kacheln)" kann man die Darstellung begrenzen, z.B. auch bei großen Kacheln nur die Tonnen-Symbole anzeigen. Mit "Nur nächste Abholung (ganze Kachel)" füllt der nächste Termin die gesamte Kachel, weitere Termine werden nicht angezeigt.
+* __Tonnen antippen:__ Ab Symcon 9.1 öffnet ein Antippen bzw. Anklicken der Tonnen-Symbole die Kachel maximiert.
 * __"Heute" antippen:__ Ist heute eine Abholung, erscheint unter den Tonnen-Symbolen die Schaltfläche "Heute". Antippen bzw. Anklicken schaltet die Anzeige sofort auf die nächste(n) Abholung(en) um, genau wie die automatische Vorausschau zur eingestellten Uhrzeit. Ein kurzes Aufhellen der Symbole bestätigt das Antippen. Nach der Umschaltung zeigt die Kachel wieder die Tage bis zur nächsten Abholung an.
 * __Abfallarten anzeigen:__ Mit der Maus über den Tonnen-Symbolen (Desktop) bzw. durch Gedrückthalten (Touch) werden die Namen der Abfallarten eingeblendet. Das ist hilfreich, wenn mehrere Tonnen am gleichen Tag gestapelt dargestellt werden.
 

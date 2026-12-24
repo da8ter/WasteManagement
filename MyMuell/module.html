@@ -116,6 +116,9 @@
             flex-shrink: 0;
             touch-action: none;
         }
+        body.can-maximize .wm-stack-wrap {
+            cursor: pointer;
+        }
         .wm-stack-tooltip {
             display: none;
             position: absolute;
@@ -784,7 +787,42 @@
                     wrap.appendChild(svg);
                 });
             }
+            // Antippen öffnet die Kachel maximiert (ab Symcon 9.1, nicht in der maximierten Kachel)
+            // Langes Drücken zeigt nur den Tooltip
+            let pressed = 0;
+            stackWrap.addEventListener('pointerdown', () => { pressed = Date.now(); });
+            stackWrap.addEventListener('click', () => {
+                if (Date.now() - pressed < 600) openMaximized();
+            });
             return stackWrap;
+        }
+
+        // ── Kachel maximiert öffnen ──────────────────────────────────────────
+        // Symcon teilt der Seite nicht mit, ob sie schon maximiert ist, deshalb Vergleich mit
+        // dem Fenster der Visualisierung (Browser) bzw. dem Bildschirm (App).
+        function isMaximized() {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            if (window.parent !== window) {
+                try {
+                    return (w >= window.parent.innerWidth * 0.9) && (h >= window.parent.innerHeight * 0.8);
+                } catch (e) {
+                    return false;
+                }
+            }
+            // iOS dreht screen.width/height nicht mit
+            const long = Math.max(screen.width, screen.height);
+            const short = Math.min(screen.width, screen.height);
+            return (w >= (w > h ? long : short) * 0.9) && (h >= (w > h ? short : long) * 0.8);
+        }
+
+        function openMaximized() {
+            if (!maximizeID || isMaximized()) return;
+            openObject(maximizeID);
+        }
+
+        function updateMaximizeCursor() {
+            document.body.classList.toggle('can-maximize', (maximizeID > 0) && !isMaximized());
         }
 
         function makeSVG(color, size) {
@@ -816,8 +854,8 @@
         }
 
         // ── ResizeObserver: Small-Hintergrund nur wenn wirklich klein ────────
-        const resizeObserver = new ResizeObserver(entries => {
-            const width = entries[0].contentRect.width;
+        const resizeObserver = new ResizeObserver(() => {
+            updateMaximizeCursor();
             renderSmallIcons();
             renderNext();
         });
@@ -845,6 +883,7 @@
         let currentPickups = [];
         let currentLookAhead = { active: false, offset: 0, pickups: 1 };
         let currentTonneColor = false; // Tonnenfarbe als Small-Hintergrund
+        let maximizeID = 0; // Instanz zum Maximieren (0 = nicht unterstützt, vor Symcon 9.1)
         let currentMaxView = 2; // Größte Ansicht: 0 = Symbole, 1 = Kompakte Liste, 2 = Große Ansicht, 3 = Nur nächste Abholung
 
         // ── renderSmallIcons: Icon-Größe nach aktuellem Layout berechnen ──
@@ -1172,6 +1211,10 @@
                         document.body.classList.toggle('max-next', currentMaxView === 3);
                         break;
 
+                    case 'maximizeID':
+                        maximizeID = Number(decodedData[parameter]);
+                        break;
+
                     case 'lookAhead':
                         // { active: bool, offset: int, pickups: int }
                         currentLookAhead = decodedData[parameter];
@@ -1192,6 +1235,7 @@
                         break;
                 }
             }
+            updateMaximizeCursor();
             // Rendern der Daten
             render();
         }
